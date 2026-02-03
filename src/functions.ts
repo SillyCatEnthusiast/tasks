@@ -43,5 +43,13 @@ export function isQuestion(message: string): boolean {
  * upper or lower case), then return `false`. Otherwise, return `null`.
  */
 export function convertYesNo(word: string): boolean | null {
-    return true;
+    const normalized = word.toLowerCase();
+
+    if (normalized === "yes") {
+        return true;
+    }
+    if (normalized === "no") {
+        return false;
+    }
+    return null;
 }
