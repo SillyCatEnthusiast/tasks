@@ -5,7 +5,10 @@
  * the number twice.
  */
 export function bookEndList(numbers: number[]): number[] {
-    return numbers;
+    if (numbers.length === 0) {
+        return [];
+    }
+    return [numbers[0], numbers[numbers.length - 1]];
 }
 
 /**
@@ -13,7 +16,8 @@ export function bookEndList(numbers: number[]): number[] {
  * number has been tripled (multiplied by 3).
  */
 export function tripleNumbers(numbers: number[]): number[] {
-    return numbers;
+    const tripled = numbers.map((number: number): number => number * 3);
+    return tripled;
 }
 
 /**
@@ -21,7 +25,8 @@ export function tripleNumbers(numbers: number[]): number[] {
  * the number cannot be parsed as an integer, convert it to 0 instead.
  */
 export function stringsToIntegers(numbers: string[]): number[] {
-    return [];
+    const strings = numbers.map((x) => Number(x) || 0);
+    return strings;
 }
 
 /**
@@ -32,7 +37,8 @@ export function stringsToIntegers(numbers: string[]): number[] {
  */
 // Remember, you can write functions as lambdas too! They work exactly the same.
 export const removeDollars = (amounts: string[]): number[] => {
-    return [];
+    const strings = amounts.map((x) => Number(x.replace("$", "")) || 0);
+    return strings;
 };
 
 /**
@@ -41,7 +47,10 @@ export const removeDollars = (amounts: string[]): number[] => {
  * in question marks ("?").
  */
 export const shoutIfExclaiming = (messages: string[]): string[] => {
-    return [];
+    const shouted = messages
+        .filter((x) => x.includes("!") || !x.includes("?"))
+        .map((x) => (x.includes("!") ? x.toUpperCase() : x));
+    return shouted;
 };
 
 /**
@@ -49,7 +58,8 @@ export const shoutIfExclaiming = (messages: string[]): string[] => {
  * 4 letters long.
  */
 export function countShortWords(words: string[]): number {
-    return 0;
+    const shorts = words.filter((x) => x.length < 4);
+    return shorts.length;
 }
 
 /**
@@ -58,7 +68,10 @@ export function countShortWords(words: string[]): number {
  * then return true.
  */
 export function allRGB(colors: string[]): boolean {
-    return false;
+    const RGB = colors.map((x) =>
+        Boolean(x === "red" || x === "blue" || x === "green"),
+    );
+    return RGB.every((x) => x);
 }
 
 /**
@@ -69,7 +82,11 @@ export function allRGB(colors: string[]): boolean {
  * And the array [] would become "0=0".
  */
 export function makeMath(addends: number[]): string {
-    return "";
+    const stringRep = [
+        addends.reduce((acc: number, curr: number) => acc + curr, 0),
+    ];
+    const newString: string = stringRep + "=" + (addends.join("+") || "0");
+    return newString;
 }
 
 /**
@@ -82,5 +99,28 @@ export function makeMath(addends: number[]): string {
  * And the array [1, 9, 7] would become [1, 9, 7, 17]
  */
 export function injectPositive(values: number[]): number[] {
-    return [];
+    const out = values.reduce(
+        (acc, x) => {
+            if (!acc.stopped && x < 0) {
+                // 1) push the negative
+                acc.result = [...acc.result, x];
+                // 2) push acc.sum (sum of previous numbers)
+                acc.result = [...acc.result, acc.sum];
+                // 3) mark stopped/inserted so it happens only once
+                acc.stopped = true;
+            } else {
+                acc.result = [...acc.result, x];
+                // push x normally
+            }
+
+            // update acc.sum (running total)
+            acc.sum += x;
+            return acc;
+        },
+        { sum: 0, stopped: false, result: [] as number[] },
+    );
+    if (!out.stopped) {
+        out.result = [...out.result, out.sum];
+    }
+    return out.result;
 }
